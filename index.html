@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>徐帆牛逼666 · 传奇档案</title>
+<style>
+  :root{
+    --bg1:#1b1035;
+    --bg2:#3a1c6e;
+    --bg3:#ff7a59;
+    --card:#ffffff;
+    --ink:#22163a;
+    --gold:#ffd23f;
+    --pink:#ff5e8a;
+    --purple:#7c5cff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{min-height:100%;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 55%,#5a2470 100%);
+    color:#fff;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* 漂浮背景 emoji */
+  .floater{
+    position:fixed;top:-10%;font-size:28px;opacity:.18;pointer-events:none;
+    animation:floatDown linear infinite;z-index:0;
+  }
+  @keyframes floatDown{
+    0%{transform:translateY(-10vh) rotate(0deg);}
+    100%{transform:translateY(115vh) rotate(360deg);}
+  }
+
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:28px 18px 60px;}
+
+  /* ===== Hero ===== */
+  header.hero{
+    text-align:center;padding:24px 12px 10px;
+  }
+  .badge{
+    display:inline-block;background:rgba(255,210,63,.15);border:1px dashed var(--gold);
+    color:var(--gold);border-radius:999px;padding:6px 16px;font-size:14px;letter-spacing:2px;
+    margin-bottom:18px;
+  }
+  .avatar{
+    width:190px;height:190px;margin:0 auto 18px;border-radius:50%;
+    padding:6px;background:linear-gradient(135deg,var(--gold),var(--pink),var(--purple));
+    box-shadow:0 12px 40px rgba(255,94,138,.4);
+    animation:bob 3.2s ease-in-out infinite;
+  }
+  .avatar img{
+    width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  h1.title{
+    font-size:clamp(34px,7vw,62px);font-weight:900;letter-spacing:4px;line-height:1.15;
+    background:linear-gradient(90deg,var(--gold),#fff,var(--pink),var(--gold));
+    background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 4s linear infinite;
+    text-shadow:0 4px 24px rgba(255,210,63,.25);
+  }
+  @keyframes shine{0%{background-position:0% 0;}100%{background-position:300% 0;}}
+  .subtitle{margin-top:12px;font-size:16px;color:#e8dcf7;letter-spacing:1px;}
+  .stars{margin-top:10px;font-size:22px;letter-spacing:6px;color:var(--gold);}
+
+  /* ===== 卡片网格 ===== */
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:20px;margin-top:38px;
+  }
+  .card{
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    border-radius:24px;padding:26px 20px;cursor:pointer;
+    backdrop-filter:blur(8px);
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+    text-align:center;position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 50% -20%,rgba(255,210,63,.22),transparent 60%);
+    opacity:0;transition:opacity .25s;
+  }
+  .card:hover{transform:translateY(-8px) scale(1.03);border-color:var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.35);}
+  .card:hover::before{opacity:1;}
+  .card .emoji{font-size:52px;display:block;margin-bottom:12px;animation:wiggle 2.4s ease-in-out infinite;}
+  @keyframes wiggle{0%,100%{transform:rotate(-6deg);}50%{transform:rotate(6deg);}}
+  .card h2{font-size:22px;margin-bottom:8px;letter-spacing:1px;}
+  .card p{font-size:14px;color:#dccff0;line-height:1.6;min-height:44px;}
+  .card .go{
+    display:inline-block;margin-top:14px;padding:8px 20px;border-radius:999px;
+    background:linear-gradient(90deg,var(--pink),var(--purple));font-size:14px;font-weight:700;
+    letter-spacing:1px;
+  }
+  .card .num{
+    position:absolute;top:14px;right:16px;font-size:13px;font-weight:800;color:var(--gold);
+    opacity:.7;
+  }
+
+  /* ===== 模态 ===== */
+  .mask{
+    position:fixed;inset:0;background:rgba(15,8,30,.72);backdrop-filter:blur(4px);
+    display:none;align-items:center;justify-content:center;padding:20px;z-index:50;
+  }
+  .mask.open{display:flex;}
+  .modal{
+    width:100%;max-width:520px;background:#fff;color:var(--ink);border-radius:26px;
+    overflow:hidden;animation:pop .3s cubic-bezier(.2,1.4,.4,1);
+    box-shadow:0 30px 80px rgba(0,0,0,.5);
+  }
+  @keyframes pop{0%{transform:scale(.8);opacity:0;}100%{transform:scale(1);opacity:1;}}
+  .modal-head{
+    padding:26px 24px 18px;text-align:center;color:#fff;position:relative;
+  }
+  .modal-head .big-emoji{font-size:54px;display:block;margin-bottom:8px;}
+  .modal-head h3{font-size:26px;letter-spacing:2px;}
+  .modal-body{padding:22px 26px 10px;}
+  .modal-body p{font-size:15.5px;line-height:1.9;color:#3a2d55;}
+  .stats{display:flex;flex-direction:column;gap:12px;margin:18px 0 6px;}
+  .stat{display:flex;align-items:center;gap:10px;font-size:14px;}
+  .stat .label{width:86px;color:#6b5a8a;flex-shrink:0;}
+  .bar{flex:1;height:12px;border-radius:999px;background:#eee5f7;overflow:hidden;}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--pink));width:0;transition:width .8s ease;}
+  .modal-foot{padding:16px 26px 26px;text-align:center;}
+  .modal-foot button{
+    border:none;cursor:pointer;padding:11px 30px;border-radius:999px;font-size:15px;font-weight:700;
+    background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff;letter-spacing:2px;
+  }
+  .close-x{
+    position:absolute;top:14px;right:16px;background:rgba(255,255,255,.2);border:none;
+    color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;
+  }
+
+  footer{text-align:center;margin-top:46px;font-size:13px;color:#c9b8e6;letter-spacing:1px;line-height:1.8;}
+  .trophy{font-size:26px;}
+
+  @media (max-width:520px){
+    .avatar{width:150px;height:150px;}
+    .grid{gap:14px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="badge">★ 传说人物档案 · 仅供娱乐整活 ★</span>
+    <div class="avatar">
+      <img src="xufan.jpg" alt="徐帆本尊">
+    </div>
+    <h1 class="title">徐帆牛逼666</h1>
+    <p class="subtitle">江湖人称「干饭巨龙」，人送外号「震天响」，今日档案正式公开！</p>
+    <div class="stars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+  </header>
+
+  <section class="grid" id="grid"></section>
+
+  <footer>
+    <div class="trophy">🏆</div>
+    <p>本页面纯属朋友之间搞笑整活，开心就好，请勿当真～</p>
+    <p>徐帆牛逼 666 ！！！</p>
+  </footer>
+</div>
+
+<!-- 模态框 -->
+<div class="mask" id="mask">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head" id="modalHead">
+      <button class="close-x" id="closeX">✕</button>
+      <span class="big-emoji" id="mEmoji"></span>
+      <h3 id="mTitle"></h3>
+    </div>
+    <div class="modal-body">
+      <p id="mDesc"></p>
+      <div class="stats" id="mStats"></div>
+    </div>
+    <div class="modal-foot">
+      <button id="mOk">服了服了，666</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== 板块数据 =====
+const boards = [
+  {
+    num:"01",
+    emoji:"💨",
+    title:"屁震山河",
+    short:"徐帆放屁如水牛打嗝，一声震天响，窗户集体共振。",
+    head:"linear-gradient(135deg,#43c6ac,#2c77b4)",
+    desc:"徐帆放屁如水牛打嗝，一声「咕——嘭」震天响，隔壁窗户跟着一起共振。据传这一屁威力堪比小型台风，可吹翻食堂餐盘、吹散聚会发型，方圆十里的蚊子连夜打包搬家。屁响共分三档：微风拂柳、平地惊雷、末日轰鸣，而徐帆随便一出手，通常直接跳到第三档。",
+    stats:[
+      {label:"屁响威力",val:999,show:"999/100"},
+      {label:"回声时长",val:88,show:"8.8 秒"},
+      {label:"扰民指数",val:76,show:"全区通报"}
+    ]
+  },
+  {
+    num:"02",
+    emoji:"🍚",
+    title:"饕餮转世",
+    short:"徐帆吃饭如饕餮上身，别人按碗算，她直接按吨算。",
+    head:"linear-gradient(135deg,#ff9966,#ff5e62)",
+    desc:"徐帆吃饭如饕餮上身，别人干饭按碗算，徐帆干饭按吨算。传说一顿能吃下十吨：火锅汤喝到见底，米饭锅舔得比脸还干净，筷子舞成一道残影，镜头都追不上。干饭速度快到旁人还在拆包装袋，她已经放下碗问「还有吗」。光盘指数常年拉满，食堂阿姨见了都要手抖多舀一勺。",
+    stats:[
+      {label:"单次食量",val:100,show:"10 吨 / 餐"},
+      {label:"光盘指数",val:100,show:"★★★★★"},
+      {label:"干饭速度",val:96,show:"残影级"}
+    ]
+  },
+  {
+    num:"03",
+    emoji:"🐉",
+    title:"巨龙沉睡",
+    short:"徐帆睡觉如巨龙盘卧，一沾枕头便能沉睡千年。",
+    head:"linear-gradient(135deg,#7f5af0,#2cb67d)",
+    desc:"徐帆睡觉如巨龙盘卧，一沾枕头便能沉睡千年。睡姿霸气环绕全屋，呼噜声低沉如龙吟翻滚，梦里全是山珍海味排着队等她。普通闹钟叫不醒，一般的呼喊不搭理，唯有食堂开饭的铃声、外卖敲门的动静，能让她瞬间睁眼、光速坐起，睡眠切换比翻书还快。",
+    stats:[
+      {label:"睡眠深度",val:100,show:"100% 沉睡"},
+      {label:"龙吟分贝",val:88,show:"88 分贝"},
+      {label:"入睡速度",val:99,show:"0.3 秒"}
+    ]
+  },
+  {
+    num:"04",
+    emoji:"😎",
+    title:"气场全开",
+    short:"徐帆往那一站，气场直逼天花板，走到哪哪就是主场。",
+    head:"linear-gradient(135deg,#f7b733,#fc4a1a)",
+    desc:"徐帆往那一站，气场直逼天花板。走路带风，笑声爽朗，走到哪哪就是主场，朋友们见了都要悄悄往后退半步、再竖起大拇指。本人主打一个「牛逼666」：出手稳、干饭猛、睡觉香，屁响还特别有气势。这波，稳了；这位，服了。",
+    stats:[
+      {label:"气场身高",val:99,show:"2.8 米"},
+      {label:"魅力指数",val:100,show:"满分"},
+      {label:"人缘口碑",val:98,show:"爆表"}
+    ]
+  }
+];
+
+// ===== 渲染卡片 =====
+const grid = document.getElementById('grid');
+boards.forEach((b,i)=>{
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <span class="num">${b.num}</span>
+    <span class="emoji">${b.emoji}</span>
+    <h2>${b.title}</h2>
+    <p>${b.short}</p>
+    <span class="go">点我进入 →</span>
+  `;
+  card.addEventListener('click',()=>openModal(i));
+  grid.appendChild(card);
+});
+
+// ===== 模态逻辑 =====
+const mask = document.getElementById('mask');
+const mEmoji = document.getElementById('mEmoji');
+const mTitle = document.getElementById('mTitle');
+const mDesc = document.getElementById('mDesc');
+const mStats = document.getElementById('mStats');
+const modalHead = document.getElementById('modalHead');
+
+function openModal(i){
+  const b = boards[i];
+  mEmoji.textContent = b.emoji;
+  mTitle.textContent = b.title;
+  mDesc.textContent = b.desc;
+  modalHead.style.background = b.head;
+  mStats.innerHTML = '';
+  b.stats.forEach(s=>{
+    const row = document.createElement('div');
+    row.className = 'stat';
+    row.innerHTML = `<span class="label">${s.label}</span>
+      <div class="bar"><i data-w="${s.val}"></i></div>
+      <span class="show" style="width:74px;text-align:right;color:#6b5a8a;">${s.show}</span>`;
+    mStats.appendChild(row);
+  });
+  mask.classList.add('open');
+  // 进度条动画
+  requestAnimationFrame(()=>{
+    setTimeout(()=>{
+      mStats.querySelectorAll('.bar i').forEach(el=>{ el.style.width = el.dataset.w + '%'; });
+    },80);
+  });
+  beep();
+}
+function closeModal(){ mask.classList.remove('open'); }
+document.getElementById('closeX').addEventListener('click',closeModal);
+document.getElementById('mOk').addEventListener('click',closeModal);
+mask.addEventListener('click',e=>{ if(e.target===mask) closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+// ===== 简单点击音效（WebAudio，无外部资源）=====
+let actx;
+function beep(){
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(660,actx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(880,actx.currentTime+0.12);
+    g.gain.setValueAtTime(0.12,actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+0.18);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime+0.2);
+  }catch(e){}
+}
+
+// ===== 背景漂浮 emoji =====
+const emojis = ['💨','🍚','🐉','😎','⭐','🔥','6️⃣6️⃣6️⃣'];
+for(let k=0;k<14;k++){
+  const f = document.createElement('span');
+  f.className='floater';
+  f.textContent = emojis[k%emojis.length];
+  f.style.left = Math.random()*100+'vw';
+  f.style.fontSize = (18+Math.random()*22)+'px';
+  f.style.animationDuration = (9+Math.random()*12)+'s';
+  f.style.animationDelay = (-Math.random()*12)+'s';
+  document.body.appendChild(f);
+}
+</script>
+</body>
+</html>
